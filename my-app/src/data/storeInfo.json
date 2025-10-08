@@ -1,0 +1,9 @@
+{
+  "name": "TiendaDeRopa",
+  "description": "Somos una tienda en línea con ropa de marcas reconocidas. ¡Compra con nosotros!",
+  "links": [
+    { "label": "Amazon", "url": "https://amazon.com", "color": "dark", "icon": "🛒" },
+    { "label": "Shein", "url": "https://shein.com", "color": "secondary", "icon": "👗" },
+    { "label": "Zara", "url": "https://zara.com", "color": "info", "icon": "🧥" }
+  ]
+}
