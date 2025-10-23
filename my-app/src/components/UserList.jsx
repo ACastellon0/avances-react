@@ -70,6 +70,18 @@ const UserList = ({ user }) => {
     }
   };
 
+const cambiarEstado = async (id, nuevoEstado) => {
+  const res = await fetch(`http://localhost:5000/usuarios/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ activo: nuevoEstado })
+  });
+  const data = await res.json();
+  if (res.ok) {
+    setUsers(users.map((u) => (u.id === id ? data : u)));
+  }
+};
+
   return (
     <div className="p-3 bg-light border rounded">
       <h5>Integrantes registrados</h5>
@@ -101,14 +113,21 @@ const UserList = ({ user }) => {
                 <span>{u.nombre} ({u.rol})</span>
                 <span className={`badge ${getRoleColor(u.rol)}`}>{u.rol}</span>
                 {user?.rol === 'admin' && (
-                  <div className="btn-group ms-2">
-                    <button className="btn btn-sm btn-warning" onClick={() => handleEdit(u)}>Editar</button>
-                    <button className="btn btn-sm btn-danger" onClick={() => handleDelete(u)}>Eliminar</button>
-                    <button className="btn btn-sm btn-dark" onClick={() => { setSelectedUser(u); setShowModal(true); }}>
-                      Asignar rol
-                    </button>
-                  </div>
-                )}
+  <div className="btn-group ms-2">
+    <button className="btn btn-sm btn-warning" onClick={() => handleEdit(u)}>Editar</button>
+    {u.nombre !== 'Allan' && (
+      <button
+        className={`btn btn-sm ${u.activo ? 'btn-outline-danger' : 'btn-outline-success'}`}
+        onClick={() => cambiarEstado(u.id, !u.activo)}
+      >
+        {u.activo ? 'Desactivar' : 'Activar'}
+      </button>
+    )}
+    <button className="btn btn-sm btn-dark" onClick={() => { setSelectedUser(u); setShowModal(true); }}>
+      Asignar rol
+    </button>
+  </div>
+)}
               </>
             )}
           </li>
@@ -139,4 +158,5 @@ const getRoleColor = (rol) => {
       return 'bg-secondary';   // gris
   }
 };
+
 export default UserList;

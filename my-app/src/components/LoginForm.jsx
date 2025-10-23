@@ -12,8 +12,17 @@ const LoginForm = ({ onLogin }) => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ correo: email, contraseña: password })
       });
+
       const data = await res.json();
+
       if (res.ok) {
+        // ✅ Guardar el ID del usuario en localStorage
+        localStorage.setItem('usuarioId', data.id);
+
+        // ✅ También podés guardar el nombre o rol si lo necesitás
+        localStorage.setItem('usuarioNombre', data.nombre);
+        localStorage.setItem('usuarioRol', data.rol);
+
         onLogin(data);
       } else {
         alert(data.error || 'Error al iniciar sesión');
